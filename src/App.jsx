@@ -14,8 +14,15 @@ function App() {
 export default App
 
 // npm i react-router-dom
-// BrowserRouter: render in main.jsx   <>App</>
-// Route: patj="about"  element={<About />}
-// Route
-// Link: similar to anchor tag
+
+// Form validation:
+// create 
+// add correct credential -> navigate to Dashboard page/Home page
+// incorrect email/password
+// Please enter Email/Password
+
+// js -> 
+// useNavigate("/path")
+// html ->
+// Link to="/path"
 

@@ -1,23 +1,36 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export default function Login() {
+    const [email, setEmail] = useState("")
+    const [password, setPassord] = useState("")
+    const navigate = useNavigate()
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+
+        if (email === "john@gmail.com" && password === "john123") {
+            navigate('/Home')
+        } else {
+            alert("Wrong Credential")
+        }
+
+    }
+
     return (
-        <div>
-            <form>
+        <div className='d-flex justify-content-center align-items-center'>
+            <form className='bg-warning p-3 m-2 rounded'>
+                <h4><div className="text-center">Login</div></h4>
                 <div className="mb-3">
-                    <label for="exampleInputEmail1" className="form-label">Email address</label>
-                    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
-                    <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
+                    <label htmlFor="exampleInputEmail1" className="form-label">Email address</label>
+                    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" onChange={(e) => setEmail(e.target.value)} />
                 </div>
                 <div className="mb-3">
-                    <label for="exampleInputPassword1" className="form-label">Password</label>
-                    <input type="password" className="form-control" id="exampleInputPassword1" />
+                    <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
+                    <input type="password" className="form-control" id="exampleInputPassword1" onChange={(e) => setPassord(e.target.value)} />
                 </div>
-                <div className="mb-3 form-check">
-                    <input type="checkbox" className="form-check-input" id="exampleCheck1" />
-                    <label className="form-check-label" for="exampleCheck1">Check me out</label>
-                </div>
-                <button type="submit" className="btn btn-primary">Submit</button>
+                <div className="text-center">
+                    <button type="submit" className="btn btn-dark w-100" onClick={handleSubmit}>Submit</button></div>
             </form>
         </div>
     )
