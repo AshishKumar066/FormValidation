@@ -1,7 +1,15 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+const validUsers = [
+    { email: 'ashish@gmail.com', password: 'ashish123' },
+    { email: 'hana@gmail.com', password: 'hana123' },
+    { email: 'arika@gmail.com', password: 'arika@gmail.com' }
+    // as per the requirement add more users manually 😊
+]
+
 export default function Login() {
+
     const [email, setEmail] = useState("")
     const [password, setPassord] = useState("")
     const [emailWarning, setEmailWarning] = useState(false)
@@ -15,7 +23,29 @@ export default function Login() {
     const handleSubmit = (e) => {
         e.preventDefault()
 
+        const user = validUsers.find((u) => u.email === email && u.password === password)
 
+        if (user) {
+            navigate('/Home')
+
+        } else {
+            if (email !== u.email) {
+                setIncorrectEmail(true)
+            } else {
+                setIncorrectEmail(false)
+            }
+            if (password !== u.password) {
+                setIncorrectPassword(true)
+            } else {
+                setIncorrectPassword(false)
+            }
+
+
+        }
+
+
+
+        // --------------------------------------
 
         if (!email) {
             setEmailWarning(true)
@@ -30,22 +60,26 @@ export default function Login() {
         } else {
             setPasswordWarning(false)
         }
-        if (email && password) {
-            if (email === 'john@gmail.com' && password === 'john123') {
-                navigate('/Home')
-            } else {
-                if (email !== 'john@gmail.com') {
-                    setIncorrectEmail(true)
-                } else {
-                    setIncorrectEmail(false)
-                }
-                if (password !== 'john123') {
-                    setIncorrectPassword(true)
-                } else {
-                    setIncorrectPassword(false)
-                }
-            }
-        }
+
+
+
+
+        // if (email && password) {
+        //     if (email === 'john@gmail.com' && password === 'john123') {
+        //         navigate('/Home')
+        //     } else {
+        //         if (email !== 'john@gmail.com') {
+        //             setIncorrectEmail(true)
+        //         } else {
+        //             setIncorrectEmail(false)
+        //         }
+        //         if (password !== 'john123') {
+        //             setIncorrectPassword(true)
+        //         } else {
+        //             setIncorrectPassword(false)
+        //         }
+        //     }
+        // }
 
     }
 
