@@ -23,63 +23,59 @@ export default function Login() {
     const handleSubmit = (e) => {
         e.preventDefault()
 
-        const user = validUsers.find((u) => u.email === email && u.password === password)
+        // Reset all cradentials ......
+        setEmailWarning(false);
+        setPasswordWarning(false);
+        setIncorrectEmail(false);
+        setIncorrectPassword(false);
 
-        if (user) {
-            navigate('/Home')
-
+        if (!email) {
+            setEmailWarning(true)
         } else {
-            if (email !== u.email) {
+            setEmailWarning(false)
+        }
+        if (!password) {
+            setPasswordWarning(true)
+        } else {
+            setPasswordWarning(false)
+        }
+
+        if (!email || !password) {
+            return;
+        }
+
+
+        // -------------------------------------------------------------------------------
+
+
+        // const user = validUsers.find((u) => u.email === email && u.password === password)
+        const emailUser = validUsers.find((u) => u.email === email);
+        const passwordUser = validUsers.find((u) => u.password === password);
+
+        if (emailUser && passwordUser) {
+
+            if (emailUser.password == password) {
+                setIncorrectEmail(false)
+                setIncorrectPassword(false)
+                navigate('/Home')
+            } else {
+                setIncorrectEmail(true)
+                setIncorrectPassword(true)
+            }
+        } else {
+            if (!emailUser) {
                 setIncorrectEmail(true)
             } else {
                 setIncorrectEmail(false)
             }
-            if (password !== u.password) {
+
+            if (!passwordUser) {
                 setIncorrectPassword(true)
             } else {
                 setIncorrectPassword(false)
             }
 
-
         }
-
-
-
-        // --------------------------------------
-
-        if (!email) {
-            setEmailWarning(true)
-            setIncorrectEmail(true)
-        } else {
-            setEmailWarning(false)
-        }
-
-        if (!password) {
-            setPasswordWarning(true)
-            setIncorrectPassword(true)
-        } else {
-            setPasswordWarning(false)
-        }
-
-
-
-
-        // if (email && password) {
-        //     if (email === 'john@gmail.com' && password === 'john123') {
-        //         navigate('/Home')
-        //     } else {
-        //         if (email !== 'john@gmail.com') {
-        //             setIncorrectEmail(true)
-        //         } else {
-        //             setIncorrectEmail(false)
-        //         }
-        //         if (password !== 'john123') {
-        //             setIncorrectPassword(true)
-        //         } else {
-        //             setIncorrectPassword(false)
-        //         }
-        //     }
-        // }
 
     }
 
